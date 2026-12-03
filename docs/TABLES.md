@@ -242,6 +242,32 @@ demonstration of the coupling, not a field calibration.
 
 ---
 
+## Table 8 - Accuracy versus time cost
+
+Derived table: test accuracy from Table 2, p50 latency from Table 4. No new
+runs. The correct-crop column is latency divided by test accuracy.
+
+| Backbone | Test acc | p50 latency (ms) | ms per correct crop | Pareto |
+|---|---:|---:|---:|:---:|
+| Scratch CNN | 0.5230 | 3.37 | 6.44 | yes |
+| ResNet18, seed 43 | 0.9497 | 12.07 | 12.71 | yes |
+| ResNet50 | 0.9350 | 28.70 | 30.70 | no |
+| EfficientNet-B0 | 0.9237 | 34.36 | 37.20 | no |
+| ViT-B/16 | 0.9245 | 21.90 | 23.69 | no |
+| DINOv2-S/14 | 0.9141 | 30.80 | 33.69 | no |
+| DINOv2-S/14-reg | 0.9471 | 30.37 | 32.07 | no |
+| DINOv2-B/14 | 0.9410 | 30.01 | 31.89 | no |
+
+Pareto marks a row that no other row beats on both axes. ResNet18 seeds 42 and
+44 score 0.9211 and 0.9159 at the same latency (13.10 and 13.18 ms per correct
+crop), so the frontier position of seed 43 is seed-dependent and is reported
+with that caveat.
+
+Sources: `outputs/classifier_metrics/metrics_*.json` and the complexity
+results in Table 4.
+
+---
+
 ## What is deliberately absent
 
 - **An additional Google Drive corpus.** It was not downloaded and is not used.

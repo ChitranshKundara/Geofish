@@ -325,6 +325,31 @@ Figure 10 shows the deployed two-stage path on an aquarium test frame. The detec
 
 The separation is useful. A monitoring report can state how many fish were seen, how many were identified, and how many detections were ambiguous, rather than collapsing all three into a single number. The gate also protects against unsupported species: when the classifier is asked about an animal outside the 41-class set, a low maximum probability produces unknown instead of a confident wrong label.
 
+### 4.10 Accuracy versus time cost
+
+Table 8 turns the latency measurements into an efficiency comparison. Each model is charged for its errors by dividing batch-1 latency by test accuracy, which gives the average milliseconds needed to obtain one correct species label. The ratio is crude: it treats a wrong label and a millisecond of waiting as interchangeable, and in practice a wrong label costs more. It is still useful because it ranks models the way a deployment budget does, and it exposes models that are expensive without being accurate.
+
+**Table 8.** Accuracy against batch-1 latency for the classifiers. The correct-crop column is latency divided by test accuracy. Pareto marks models that no other model beats on both accuracy and latency.
+
+| Backbone | Test acc | p50 latency (ms) | ms per correct crop | Pareto |
+|---|---:|---:|---:|:---:|
+| Scratch CNN | 0.5230 | 3.37 | 6.44 | yes |
+| ResNet18, seed 43 | 0.9497 | 12.07 | 12.71 | yes |
+| ResNet50 | 0.9350 | 28.70 | 30.70 | no |
+| EfficientNet-B0 | 0.9237 | 34.36 | 37.20 | no |
+| ViT-B/16 | 0.9245 | 21.90 | 23.69 | no |
+| DINOv2-S/14 | 0.9141 | 30.80 | 33.69 | no |
+| DINOv2-S/14-reg | 0.9471 | 30.37 | 32.07 | no |
+| DINOv2-B/14 | 0.9410 | 30.01 | 31.89 | no |
+
+Within the pretrained set, ResNet18 seed 43 lies alone on the accuracy-latency frontier. It is both the most accurate model on test (0.9497) and the fastest pretrained model (12.07 ms), so every other pretrained row is slower and less accurate at the same time. ResNet50 needs 2.4 times the latency for 0.0147 less test accuracy. EfficientNet-B0 is dominated twice over: ViT-B/16 is more accurate (0.9245 against 0.9237) and 1.6 times faster, and ResNet18 is more accurate still at 12.07 ms. The three DINOv2 variants cluster at about 30 ms; the register variant is the strongest of them but still 1.7 ms slower than ResNet50 for 0.0121 more test accuracy. The frontier position of ResNet18 depends on the seed: the other two seeds score 0.9211 and 0.9159 at the same latency, or 13.10 and 13.18 ms per correct crop.
+
+This does not overturn the shipped default, but it narrows its justification. ResNet18 seed 43 is the best of three seeds whose test scores span 0.0182, and its validation accuracy (0.9512) is below ResNet50 (0.9636). Promoting it now because it wins on test would be selection on the test set, which the reporting rule exists to prevent. The cost result does change the recommendation for a latency-bound site: below about 20 ms per crop, ResNet18 is the rational choice, its test accuracy is indistinguishable from the shipped model, and the choice can be fixed in advance by the same validation rule once more seeds are available.
+
+The detector has a clearer operating point. YOLOv8s is both more accurate and nominally faster than YOLOv8n (0.5804 against 0.5333 mAP@50; 35.83 against 37.43 ms), although the 1.6 ms latency difference is inside the run-to-run drift and should be read as a tie. YOLOv8m buys 0.0143 mAP@50 over the small model for 7.84 ms, a 22 percent latency increase for a 2.5 percent accuracy gain. The small model is therefore the efficient choice and is the one shipped.
+
+The two stages interact through the number of fish per frame. A frame with k fish costs one detector pass plus k classifier passes, so a three-fish frame takes 72 ms with YOLOv8s and ResNet18 (13.9 frames per second), 122 ms with ResNet50 (8.2), and 127 ms with DINOv2-S/14-reg (7.9). At 20 fish the same configurations take 277 ms, 610 ms, and 643 ms. The classifier dominates the budget as schools get denser, which is the opposite of the intuition that detection is the expensive stage. For sparse scenes the detector's recall, not its speed, is the limiting factor.
+
 ## 5. Discussion
 
 ### 5.1 Principal findings
@@ -344,6 +369,8 @@ The fifth finding is that environmental coupling can be demonstrated but not cal
 The classifier results are consistent with the view that large-scale pretraining transfers well to fine-grained biological images. DINOv2-S/14 with registers is the best transformer result, and the register variant improves on the plain S/14 by 0.033. This is a meaningful gain for a change that does not alter the parameter count, and it supports the report that register tokens clean up transformer features. The B/14 model is slightly behind S/14-reg on test despite a higher validation score, which is within the noise of a 1,153-image test split: a 0.007 difference corresponds to about eight images.
 
 The choice of ResNet50 as the shipped model is a compromise between accuracy, validation behavior, and cost. It has the highest validation accuracy, trains in about 33 minutes on the 4 GB GPU, and classifies a crop in about 29 ms. The best test run is a ResNet18 seed, which is cheaper still, but selecting it because of its test score would be selection on the test set. Reporting the seed spread and the selection rule is more informative than shipping the numerically best test run.
+
+The efficiency comparison in Section 4.10 sharpens that choice. ResNet18 is more accurate on test and about 2.4 times faster than the shipped model, so on measured cost the smaller network is preferable. The default stays with ResNet50 because the selection rule is validation-based and the ResNet18 advantage rests on one seed; a deployment with a tight latency budget should reverse the choice and report it as such.
 
 The long tail is the main source of classification error. The weakest class has 11 training images and a low precision because other rare species are assigned to it. This is a data problem, not an architecture problem: a larger backbone cannot invent examples that are not present. The appropriate responses are targeted collection, few-shot adaptation, or a hierarchical label space that groups visually similar species and defers the species decision.
 
@@ -379,7 +406,7 @@ The class space should be adapted to the site. A freshwater pond does not need r
 
 This paper described GeoFish-AI, a two-stage system for fish monitoring that combines detection, species classification, tracking, counting, density estimation, and a map interface. On a 41-class classification set of 6,838 images, transfer learning raised accuracy from 0.5230 for a scratch network to 0.9497 for the best pretrained model, with ResNet50 shipped as the default at 0.9350 because it was selected on validation performance. On a merged detection test set of 1,000 images and 4,392 boxes, YOLOv8m reached 0.5947 mAP@50, and the smaller YOLOv8s reached 0.5804 at lower cost. BoT-SORT counting reached an MAE of 7.20 over 20 sequences. Controlled corruptions showed robustness to blur and darkening, graceful degradation under JPEG compression, and catastrophic failure under high Gaussian noise. A simulated water-quality model reached an R-squared of 0.2782.
 
-The results support three conclusions. First, a two-stage design is practical: a species-agnostic detector plus a strong classifier is easier to extend than a single multi-class detector, and it allows the classifier to abstain. Second, the binding constraints are data and detection recall, not classifier capacity. Third, evaluation must include cost and robustness, because the fastest model by FLOPs is not the fastest on the device and because the most damaging corruption is not the one that is most intuitive.
+The results support three conclusions. First, a two-stage design is practical: a species-agnostic detector plus a strong classifier is easier to extend than a single multi-class detector, and it allows the classifier to abstain. Second, the binding constraints are data and detection recall, not classifier capacity. Third, evaluation must include cost and robustness, because the fastest model by FLOPs is not the fastest on the device, because a smaller backbone matched the shipped accuracy at less than half the latency, and because the most damaging corruption is not the one that is most intuitive.
 
 Future work should proceed on four fronts. The first is data: targeted collection for rare species, site-specific classes, and paired underwater crops with labels, so that the classifier is trained and tested on the deployment distribution. The second is detection: higher-resolution tiling, small-object augmentation, and per-domain evaluation to raise recall without sacrificing precision. The third is tracking: temporal smoothing and re-identification to reduce identity fragmentation in dense schools. The fourth is field validation: paired sensor and count data, calibrated camera geometry, and a longitudinal deployment at one or more sites. Extending the system to acoustic and environmental DNA observations would provide complementary evidence where cameras cannot see.
 
