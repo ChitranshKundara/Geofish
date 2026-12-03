@@ -12,7 +12,8 @@ counting the same fish twice.
 ## Results
 
 The final report is available as a Word document at
-[docs/GeoFish_AI_Report.docx](docs/GeoFish_AI_Report.docx). The source text is
+[docs/GeoFish_AI_Report.docx](docs/GeoFish_AI_Report.docx) and as
+[docs/GeoFish_AI_Report.pdf](docs/GeoFish_AI_Report.pdf). The source text is
 [docs/PAPER.md](docs/PAPER.md), and the figures are regenerated with
 `python src/make_paper_figures.py --device 0`.
 

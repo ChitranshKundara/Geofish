@@ -187,21 +187,25 @@ The shipped default is ResNet50 because it has the highest validation accuracy o
 
 Balanced accuracy and MCC track ordinary accuracy closely for the pretrained models. For ResNet50, balanced accuracy is 0.9496 and MCC is 0.9334, so the result is not an artifact of the majority classes. One-vs-rest AUROC is above 0.998 for every pretrained model, which indicates that the ranking of class scores is strong even when the top-1 decision is wrong.
 
-Figure 3 shows the same test accuracies as a bar chart, with the shipped model marked. Figure 4 gives the row-normalized confusion matrix for ResNet50. The diagonal dominates, and most off-diagonal mass is concentrated in a few visually similar pairs. Figures 5 and 6 show correct predictions and representative errors on held-out images.
+Figure 3 shows the same test accuracies as a bar chart, with the shipped model marked. The visual ordering matches Table 2, and the two ResNet18 seeds bracket the ResNet50 result.
 
 ![Classifier accuracy](figures/fig_classifier_ladder.png)
 **Figure 3.** Test accuracy for each classifier. The shipped ResNet50 is marked. The best single test score belongs to a ResNet18 seed, which is reported but not selected.
 
+Figure 4 gives the row-normalized confusion matrix for ResNet50. The diagonal dominates, and most off-diagonal mass is concentrated in a few visually similar pairs.
+
 ![Confusion matrix](figures/fig_confusion_resnet50.png)
 **Figure 4.** Row-normalized confusion matrix for the shipped ResNet50 on the test split. Values are percentages of the true class.
+
+The weakest class by F1 is *neoglyphidon_nigroris*, with an F1 of about 0.40 and only 11 training images. Its own recall is high, as the confusion matrix shows, but precision is low because other rare, dark reef species are assigned to it. The failure is therefore driven by data scarcity and class overlap rather than by a systematic inability to recognize the species. The Indian carp label is also ambiguous: the Seafood source uses the name Indian carp for *Cyprinus carpio*, which collides with the common carp class. The merged label *indian_carp* reaches an F1 of 0.8736, and the collision is treated as a documented label-noise limitation rather than corrected post hoc.
+
+Figures 5 and 6 show correct predictions and representative errors on held-out images.
 
 ![Correct predictions](figures/fig_predictions.png)
 **Figure 5.** Correct species predictions on held-out test images, with true label and predicted confidence.
 
 ![Misclassifications](figures/fig_predictions_errors.png)
 **Figure 6.** Representative misclassifications. The rare class *neoglyphidon_nigroris* acts as an attractor for other dark reef fish, and tilapia is confused with black snapper at high confidence.
-
-The weakest class by F1 is *neoglyphidon_nigroris*, with an F1 of about 0.40 and only 11 training images. Its own recall is high, as the confusion matrix shows, but precision is low because other rare, dark reef species are assigned to it. The failure is therefore driven by data scarcity and class overlap rather than by a systematic inability to recognize the species. The Indian carp label is also ambiguous: the Seafood source uses the name Indian carp for *Cyprinus carpio*, which collides with the common carp class. The merged label *indian_carp* reaches an F1 of 0.8736, and the collision is treated as a documented label-noise limitation rather than corrected post hoc.
 
 ### 4.3 Fish detection
 
@@ -219,8 +223,8 @@ Table 3 reports the detector ladder on the merged test split of 1,000 images and
 
 The weak column is recall. Precision ranges from 0.77 to 0.82, while recall ranges from 0.52 to 0.58. The detector is conservative: most boxes it emits are correct, but many small or distant fish are missed. This asymmetry is the main source of counting error, and it is visible in the qualitative comparison in Figure 7, where the predicted boxes align with the larger animals but miss several small ones.
 
-![Detection ground truth and predictions](figures/fig_detection_gt_pred.jpg)
-**Figure 7.** Ground-truth boxes (green) and detector predictions (blue) on aquarium frames. The detector localizes large fish well and misses small or partially occluded individuals.
+![Detection ground truth and predictions](figures/fig_detection_gt_pred.png)
+**Figure 7.** Ground-truth boxes (green) and YOLOv8s predictions (blue) on three test frames. The frames are the three with the largest median annotated box area among images holding two to six fish. The detector recovers large animals and misses small or partially occluded ones, which is the recall gap reported in Table 3.
 
 Validation mAP@50 is consistently higher than test mAP@50, by about 0.16 to 0.18. The gap reflects the difference between the validation and test composition and the difficulty of the merged test frames; it is reported rather than smoothed. The medium model stopped at epoch 40 of a 54-epoch budget under the patience rule, while the small model stopped at 50 of 59 and the nano runs between 46 and 52 of 60. Re-scoring the medium model locally reproduced its T4 test numbers to within 0.0005 on every metric, so the batch-size difference between the two machines is not measurable here.
 

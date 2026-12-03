@@ -7,6 +7,8 @@ manuscript and keeps the source readable.
 Usage
 -----
 python docs/build_paper_docx.py
+
+Requires python-docx and Pillow.
 """
 
 from __future__ import annotations
@@ -131,6 +133,7 @@ def caption(doc, text):
     fmt.space_before = Pt(3)
     fmt.space_after = Pt(10)
     fmt.line_spacing = 1.0
+    fmt.keep_with_next = True
     add_inline(p, text, size=CAPTION_SIZE)
     return p
 
@@ -144,6 +147,7 @@ def figure(doc, path, alt):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(6)
     p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.keep_with_next = True
     run = p.add_run()
     run.add_picture(str(full), width=width)
 
@@ -221,6 +225,16 @@ def add_table(doc, rows):
             p.alignment = (WD_ALIGN_PARAGRAPH.RIGHT if NUMERIC.match(text.strip())
                            else WD_ALIGN_PARAGRAPH.LEFT)
             add_inline(p, text, size=size)
+
+    # keep a short table on a single page and attached to its caption
+    if len(rows) <= 14:
+        for row in table.rows:
+            tr_pr = row._tr.get_or_add_trPr()
+            tr_pr.append(OxmlElement("w:cantSplit"))
+            if row is not table.rows[-1]:
+                for cell in row.cells:
+                    for p in cell.paragraphs:
+                        p.paragraph_format.keep_with_next = True
 
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
