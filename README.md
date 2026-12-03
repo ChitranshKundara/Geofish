@@ -121,15 +121,19 @@ trained on the four classification corpora.
 ## Model weights
 
 Weights are not committed because several exceed GitHub's per-file limit. The
-shipped models are attached to the repository releases: the ResNet50
-classifier (`resnet_all41_best.pt`) and the YOLOv8s and YOLOv8m detectors
-(`best.pt` for each run). Place them at:
+shipped models are attached to the
+[v1.0.0 release](https://github.com/ChitranshKundara/Geofish/releases/tag/v1.0.0):
+the ResNet50 classifier (`resnet_all41_best.pt`) and the YOLOv8s and YOLOv8m
+detectors (`fish_yolov8s_best.pt` and `fish_yolov8m_best.pt`). Save each
+detector as `best.pt` in its run folder:
 
 ```
 models/classification/resnet_all41_best.pt
 runs/detect/fish_yolov8s/weights/best.pt
 runs/detect/fish_yolov8m/weights/best.pt
 ```
+
+SHA256 checksums are listed in the release notes.
 
 ## Known limitations
 
