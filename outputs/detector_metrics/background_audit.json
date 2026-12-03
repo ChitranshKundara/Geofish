@@ -1,0 +1,5 @@
+{
+  "empty_frames": 50,
+  "phantom_boxes": 1,
+  "fp_per_empty_frame": 0.02
+}

@@ -1,0 +1,14 @@
+{
+  "bytetrack": {
+    "sequences": 18,
+    "mae": 10.0,
+    "rmse": 18.333,
+    "mape_percent": 151.358
+  },
+  "botsort": {
+    "sequences": 18,
+    "mae": 7.722,
+    "rmse": 13.579,
+    "mape_percent": 140.239
+  }
+}

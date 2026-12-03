@@ -1,0 +1,134 @@
+{
+  "classifiers": {
+    "scratch_all41_s42": {
+      "arch": "scratch",
+      "params_m": 0.4,
+      "params_trainable_m": 0.4,
+      "gflops": 1.47,
+      "imgsz": 224,
+      "vram_before_mb": 0.0,
+      "latency_ms_p50": 3.1,
+      "latency_ms_p95": 4.3,
+      "peak_vram_mb": 22.5,
+      "throughput_fps": 322.6
+    },
+    "resnet18_all41_s42": {
+      "arch": "resnet18",
+      "params_m": 11.2,
+      "params_trainable_m": 11.2,
+      "gflops": 3.63,
+      "imgsz": 224,
+      "vram_before_mb": 8.1,
+      "latency_ms_p50": 9.46,
+      "latency_ms_p95": 13.35,
+      "peak_vram_mb": 53.1,
+      "throughput_fps": 105.7
+    },
+    "resnet_all41": {
+      "arch": "resnet50",
+      "params_m": 23.59,
+      "params_trainable_m": 23.59,
+      "gflops": 8.17,
+      "imgsz": 224,
+      "vram_before_mb": 8.1,
+      "latency_ms_p50": 25.74,
+      "latency_ms_p95": 31.02,
+      "peak_vram_mb": 101.8,
+      "throughput_fps": 38.9
+    },
+    "effnet_all41_s42": {
+      "arch": "efficientnet_b0",
+      "params_m": 4.06,
+      "params_trainable_m": 4.06,
+      "gflops": 0.77,
+      "imgsz": 224,
+      "vram_before_mb": 8.1,
+      "latency_ms_p50": 33.43,
+      "latency_ms_p95": 42.98,
+      "peak_vram_mb": 26.3,
+      "throughput_fps": 29.9
+    },
+    "vit_all41_s42": {
+      "arch": "vit_b_16",
+      "params_m": 85.83,
+      "params_trainable_m": 85.83,
+      "gflops": 22.54,
+      "imgsz": 224,
+      "vram_before_mb": 8.1,
+      "latency_ms_p50": 21.9,
+      "latency_ms_p95": 24.7,
+      "peak_vram_mb": 335.5,
+      "throughput_fps": 45.7
+    },
+    "dinov2_s14_lr1e5_all41": {
+      "arch": "dinov2_s14",
+      "params_m": 22.07,
+      "params_trainable_m": 22.07,
+      "gflops": 12.25,
+      "imgsz": 224,
+      "vram_before_mb": 8.1,
+      "latency_ms_p50": 31.06,
+      "latency_ms_p95": 36.07,
+      "peak_vram_mb": 89.9,
+      "throughput_fps": 32.2
+    },
+    "dinov2_s14_reg_lr1e5_all41": {
+      "arch": "dinov2_s14_reg",
+      "params_m": 22.07,
+      "params_trainable_m": 22.07,
+      "gflops": 12.46,
+      "imgsz": 224,
+      "vram_before_mb": 8.1,
+      "latency_ms_p50": 30.37,
+      "latency_ms_p95": 38.93,
+      "peak_vram_mb": 90.0,
+      "throughput_fps": 32.9
+    },
+    "dinov2_b14_colab": {
+      "arch": "dinov2_b14",
+      "params_m": 86.61,
+      "params_trainable_m": 86.61,
+      "gflops": 46.32,
+      "imgsz": 224,
+      "vram_before_mb": 8.1,
+      "latency_ms_p50": 30.01,
+      "latency_ms_p95": 33.14,
+      "peak_vram_mb": 341.0,
+      "throughput_fps": 33.3
+    }
+  },
+  "detectors": {
+    "fish_yolov8n_s42": {
+      "params_m": 3.14,
+      "gflops": 5.53,
+      "imgsz": 512,
+      "vram_before_mb": 0.0,
+      "latency_ms_p50": 37.77,
+      "latency_ms_p95": 46.0,
+      "peak_vram_mb": 27.1,
+      "throughput_fps": 26.5
+    },
+    "fish_yolov8s": {
+      "params_m": 11.14,
+      "gflops": 18.2,
+      "imgsz": 512,
+      "vram_before_mb": 0.0,
+      "latency_ms_p50": 35.83,
+      "latency_ms_p95": 44.35,
+      "peak_vram_mb": 69.7,
+      "throughput_fps": 27.9
+    },
+    "fish_yolov8m": {
+      "params_m": 25.86,
+      "gflops": 50.36,
+      "imgsz": 512,
+      "vram_before_mb": 0.0,
+      "latency_ms_p50": 51.87,
+      "latency_ms_p95": 58.19,
+      "peak_vram_mb": 145.5,
+      "throughput_fps": 19.3
+    }
+  },
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch": "2.8.0+cu126"
+}

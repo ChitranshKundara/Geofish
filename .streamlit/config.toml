@@ -1,0 +1,15 @@
+[runner]
+fastReruns = true
+
+[theme]
+base = "dark"
+backgroundColor = "#0b1229"
+secondaryBackgroundColor = "#141a32"
+textColor = "#dce1ff"
+primaryColor = "#00f0ff"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

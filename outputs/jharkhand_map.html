@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_3830532fab72f25115119913f3a7287c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_3830532fab72f25115119913f3a7287c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_3830532fab72f25115119913f3a7287c = L.map(
+                "map_3830532fab72f25115119913f3a7287c",
+                {
+                    center: [23.9, 85.9],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_cc2c2ee8167d46e3f39b739b88b89924 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_cc2c2ee8167d46e3f39b739b88b89924.addTo(map_3830532fab72f25115119913f3a7287c);
+        
+    
+            var circle_marker_eb02e4414ecebcc26595d8b913548bdb = L.circleMarker(
+                [23.3441, 85.3096],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.4, "stroke": true, "weight": 3}
+            ).addTo(map_3830532fab72f25115119913f3a7287c);
+        
+    
+        var popup_aa1ebc7327d7ec8c4c61fbc02b90e695 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_827d88be7736ee5b1b90081480e3b2cf = $(`<div id="html_827d88be7736ee5b1b90081480e3b2cf" style="width: 100.0%; height: 100.0%;">Ranchi Pond<br>est. density 0.062 fish/m²</div>`)[0];
+                popup_aa1ebc7327d7ec8c4c61fbc02b90e695.setContent(html_827d88be7736ee5b1b90081480e3b2cf);
+            
+        
+
+        circle_marker_eb02e4414ecebcc26595d8b913548bdb.bindPopup(popup_aa1ebc7327d7ec8c4c61fbc02b90e695)
+        ;
+
+        
+    
+    
+            circle_marker_eb02e4414ecebcc26595d8b913548bdb.bindTooltip(
+                `<div>
+                     Ranchi Pond
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a89c22fdd8a785b99b10919edc3219cd = L.circleMarker(
+                [23.7957, 86.4304],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.6, "stroke": true, "weight": 3}
+            ).addTo(map_3830532fab72f25115119913f3a7287c);
+        
+    
+        var popup_ad3429343ee859d774b4749073c14b4d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d6fb0137a12bac212534711c055c413a = $(`<div id="html_d6fb0137a12bac212534711c055c413a" style="width: 100.0%; height: 100.0%;">Dhanbad Reservoir<br>est. density 0.048 fish/m²</div>`)[0];
+                popup_ad3429343ee859d774b4749073c14b4d.setContent(html_d6fb0137a12bac212534711c055c413a);
+            
+        
+
+        circle_marker_a89c22fdd8a785b99b10919edc3219cd.bindPopup(popup_ad3429343ee859d774b4749073c14b4d)
+        ;
+
+        
+    
+    
+            circle_marker_a89c22fdd8a785b99b10919edc3219cd.bindTooltip(
+                `<div>
+                     Dhanbad Reservoir
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e5232fde9734d998f23d112b7c9ea76 = L.circleMarker(
+                [22.8046, 86.2029],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.2, "stroke": true, "weight": 3}
+            ).addTo(map_3830532fab72f25115119913f3a7287c);
+        
+    
+        var popup_42bd5dc3b1e4497f82babd8ae3ca2781 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f26384c760e4d036669932b5944fd2e0 = $(`<div id="html_f26384c760e4d036669932b5944fd2e0" style="width: 100.0%; height: 100.0%;">Jamshedpur Lake<br>est. density 0.071 fish/m²</div>`)[0];
+                popup_42bd5dc3b1e4497f82babd8ae3ca2781.setContent(html_f26384c760e4d036669932b5944fd2e0);
+            
+        
+
+        circle_marker_6e5232fde9734d998f23d112b7c9ea76.bindPopup(popup_42bd5dc3b1e4497f82babd8ae3ca2781)
+        ;
+
+        
+    
+    
+            circle_marker_6e5232fde9734d998f23d112b7c9ea76.bindTooltip(
+                `<div>
+                     Jamshedpur Lake
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_620996ed7c67d89d22f79f2e0a9f6b86 = L.circleMarker(
+                [23.6693, 86.1511],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.0, "stroke": true, "weight": 3}
+            ).addTo(map_3830532fab72f25115119913f3a7287c);
+        
+    
+        var popup_7da33483d97bf4b8fc0c1741c8fbac5a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_975b62a4966390df577712ffe553f57e = $(`<div id="html_975b62a4966390df577712ffe553f57e" style="width: 100.0%; height: 100.0%;">Bokaro Pond<br>est. density 0.035 fish/m²</div>`)[0];
+                popup_7da33483d97bf4b8fc0c1741c8fbac5a.setContent(html_975b62a4966390df577712ffe553f57e);
+            
+        
+
+        circle_marker_620996ed7c67d89d22f79f2e0a9f6b86.bindPopup(popup_7da33483d97bf4b8fc0c1741c8fbac5a)
+        ;
+
+        
+    
+    
+            circle_marker_620996ed7c67d89d22f79f2e0a9f6b86.bindTooltip(
+                `<div>
+                     Bokaro Pond
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e5b8a250ea79a80cafa534863dc237a7 = L.circleMarker(
+                [23.9981, 85.3617],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.8, "stroke": true, "weight": 3}
+            ).addTo(map_3830532fab72f25115119913f3a7287c);
+        
+    
+        var popup_0c447db613f91e0cfc2bcd8012984a74 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b7064bc2a3630da24f5b38fb629e0c34 = $(`<div id="html_b7064bc2a3630da24f5b38fb629e0c34" style="width: 100.0%; height: 100.0%;">Hazaribagh Wetland<br>est. density 0.054 fish/m²</div>`)[0];
+                popup_0c447db613f91e0cfc2bcd8012984a74.setContent(html_b7064bc2a3630da24f5b38fb629e0c34);
+            
+        
+
+        circle_marker_e5b8a250ea79a80cafa534863dc237a7.bindPopup(popup_0c447db613f91e0cfc2bcd8012984a74)
+        ;
+
+        
+    
+    
+            circle_marker_e5b8a250ea79a80cafa534863dc237a7.bindTooltip(
+                `<div>
+                     Hazaribagh Wetland
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c370f509a95cdaeed3d2ea4fa8d2f4f = L.circleMarker(
+                [24.4826, 86.696],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.200000000000001, "stroke": true, "weight": 3}
+            ).addTo(map_3830532fab72f25115119913f3a7287c);
+        
+    
+        var popup_ec528bc197d20a8ec5bfb00faa0587af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fd8650a5ad01c91c09ffbb75ab7faa89 = $(`<div id="html_fd8650a5ad01c91c09ffbb75ab7faa89" style="width: 100.0%; height: 100.0%;">Deoghar Pond<br>est. density 0.041 fish/m²</div>`)[0];
+                popup_ec528bc197d20a8ec5bfb00faa0587af.setContent(html_fd8650a5ad01c91c09ffbb75ab7faa89);
+            
+        
+
+        circle_marker_2c370f509a95cdaeed3d2ea4fa8d2f4f.bindPopup(popup_ec528bc197d20a8ec5bfb00faa0587af)
+        ;
+
+        
+    
+    
+            circle_marker_2c370f509a95cdaeed3d2ea4fa8d2f4f.bindTooltip(
+                `<div>
+                     Deoghar Pond
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

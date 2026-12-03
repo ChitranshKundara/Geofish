@@ -1,0 +1,119 @@
+[
+  {
+    "variant": "clean",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.8036,
+    "recall": 0.5531,
+    "map50": 0.5765,
+    "map50_95": 0.2927
+  },
+  {
+    "variant": "gaussian_s1",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.769,
+    "recall": 0.4529,
+    "map50": 0.5015,
+    "map50_95": 0.2238
+  },
+  {
+    "variant": "gaussian_s2",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.4632,
+    "recall": 0.2108,
+    "map50": 0.1984,
+    "map50_95": 0.073
+  },
+  {
+    "variant": "gaussian_s3",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.1863,
+    "recall": 0.0336,
+    "map50": 0.0168,
+    "map50_95": 0.0075
+  },
+  {
+    "variant": "blur_s1",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.7769,
+    "recall": 0.562,
+    "map50": 0.5714,
+    "map50_95": 0.2933
+  },
+  {
+    "variant": "blur_s2",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.7901,
+    "recall": 0.5628,
+    "map50": 0.5737,
+    "map50_95": 0.2939
+  },
+  {
+    "variant": "blur_s3",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.8413,
+    "recall": 0.5388,
+    "map50": 0.5711,
+    "map50_95": 0.2898
+  },
+  {
+    "variant": "dark_s1",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.8,
+    "recall": 0.5502,
+    "map50": 0.5682,
+    "map50_95": 0.292
+  },
+  {
+    "variant": "dark_s2",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.7861,
+    "recall": 0.5501,
+    "map50": 0.5688,
+    "map50_95": 0.2901
+  },
+  {
+    "variant": "dark_s3",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.797,
+    "recall": 0.5165,
+    "map50": 0.5508,
+    "map50_95": 0.2802
+  },
+  {
+    "variant": "jpeg_s1",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.8245,
+    "recall": 0.5338,
+    "map50": 0.5664,
+    "map50_95": 0.2904
+  },
+  {
+    "variant": "jpeg_s2",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.7634,
+    "recall": 0.5157,
+    "map50": 0.539,
+    "map50_95": 0.2636
+  },
+  {
+    "variant": "jpeg_s3",
+    "model": "fish_yolov8s",
+    "imgsz": 512,
+    "precision": 0.6608,
+    "recall": 0.3572,
+    "map50": 0.3754,
+    "map50_95": 0.1742
+  }
+]

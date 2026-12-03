@@ -1,0 +1,24 @@
+{
+  "pond_area_m2": 500.0,
+  "pond_depth_m": 1.5,
+  "maps": [
+    {
+      "image": "bm_brackishMOT-33_000081.jpg",
+      "count_est": 4,
+      "areal_N_per_m2": 0.008,
+      "volumetric_N_per_m3": 0.0053
+    },
+    {
+      "image": "bm_brackishMOT-14_000117.jpg",
+      "count_est": 2,
+      "areal_N_per_m2": 0.004,
+      "volumetric_N_per_m3": 0.0027
+    },
+    {
+      "image": "bm_brackishMOT-50_000021.jpg",
+      "count_est": 2,
+      "areal_N_per_m2": 0.004,
+      "volumetric_N_per_m3": 0.0027
+    }
+  ]
+}

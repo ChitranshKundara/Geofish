@@ -1,0 +1,36 @@
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Datasets: not redistributed with this repository (see README)
+data/
+!data/.gitkeep
+
+# Model weights: published as release assets, not committed
+models/
+!models/.gitkeep
+
+# Training runs and runtime output
+runs/
+outputs/predictions/
+outputs/scans.jsonl
+
+# Archives and downloads
+*.zip
+*.rar
+*.7z
+*.pt
+*.pth
+*.onnx
+*.keras
+*.pkl
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

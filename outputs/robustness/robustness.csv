@@ -1,0 +1,14 @@
+variant,model,imgsz,precision,recall,map50,map50_95
+clean,fish_yolov8s,512,0.8036,0.5531,0.5765,0.2927
+gaussian_s1,fish_yolov8s,512,0.769,0.4529,0.5015,0.2238
+gaussian_s2,fish_yolov8s,512,0.4632,0.2108,0.1984,0.073
+gaussian_s3,fish_yolov8s,512,0.1863,0.0336,0.0168,0.0075
+blur_s1,fish_yolov8s,512,0.7769,0.562,0.5714,0.2933
+blur_s2,fish_yolov8s,512,0.7901,0.5628,0.5737,0.2939
+blur_s3,fish_yolov8s,512,0.8413,0.5388,0.5711,0.2898
+dark_s1,fish_yolov8s,512,0.8,0.5502,0.5682,0.292
+dark_s2,fish_yolov8s,512,0.7861,0.5501,0.5688,0.2901
+dark_s3,fish_yolov8s,512,0.797,0.5165,0.5508,0.2802
+jpeg_s1,fish_yolov8s,512,0.8245,0.5338,0.5664,0.2904
+jpeg_s2,fish_yolov8s,512,0.7634,0.5157,0.539,0.2636
+jpeg_s3,fish_yolov8s,512,0.6608,0.3572,0.3754,0.1742

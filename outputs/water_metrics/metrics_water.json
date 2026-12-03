@@ -1,0 +1,21 @@
+{
+  "rows": 360,
+  "simulated": true,
+  "random_forest": {
+    "mae": 2.634,
+    "rmse": 3.299,
+    "r2": 0.2782
+  },
+  "mlp": {
+    "mae": 3.051,
+    "rmse": 3.964,
+    "r2": -0.0422
+  },
+  "rf_importances": {
+    "temperature": 0.1221,
+    "ph": 0.2361,
+    "dissolved_oxygen": 0.4268,
+    "turbidity": 0.1157,
+    "ammonia": 0.0994
+  }
+}
