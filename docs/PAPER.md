@@ -68,10 +68,10 @@ Most published fish-recognition studies report a single architecture on a single
 
 ### 3.1 System architecture
 
-The pipeline has two stages, shown in Figure 1. An image or video frame is preprocessed and passed to a single-class fish detector. Each detected box is cropped and classified by a species model. For video, the detector output is also passed to a tracker, whose distinct identities give a count. Box centers are aggregated into a grid and a kernel density estimate, and the resulting densities can be attached to site coordinates for display on a map. Water-quality variables are modeled separately and linked to counts at the analysis stage.
+The system is organized into five layers: data and labels, perception, temporal aggregation, spatial and environmental analysis, and application. Figure 1 shows the complete architecture, including the corpora that build the training sets and the deployed path from a frame to a site report. The perception layer has two stages. An image or video frame is preprocessed and passed to a single-class fish detector. Each detected box is cropped and classified by a species model. For video, the detector output is also passed to a tracker, whose distinct identities give a count. Box centers are aggregated into a grid and a kernel density estimate, and the resulting densities can be attached to site coordinates for display on a map. Water-quality variables are modeled separately and linked to counts at the analysis stage. The layer structure of every network is inventoried in Appendix B.
 
-![GeoFish-AI pipeline](figures/fig_pipeline.png)
-**Figure 1.** Two-stage architecture. Detection is species-agnostic; species labels come from the classifier applied to each crop. Tracking supplies counts, and box centers supply density and map outputs.
+![GeoFish-AI system architecture](figures/fig_system_architecture.png)
+**Figure 1.** Overall architecture. The left columns assemble the classification and detection data and train the model ladders. The right columns are the deployed path from a frame to a species list, a count, a density surface, and a site report. Solid arrows transfer data; dashed arrows transfer trained weights.
 
 ### 3.2 Species scope and class space
 
@@ -480,3 +480,35 @@ The table lists the folder labels used by the classifier and the scientific name
 | siganus_fuscescen | *Siganus fuscescens* |
 | zanclus_cornutus | *Zanclus cornutus* |
 | zebrasoma_scopas | *Zebrasoma scopas* |
+
+## Appendix B. Model layer inventory
+
+Layer counts were produced by src/model_layers.py, which instantiates the shipped architectures and counts their modules. Three conventions are reported. Conv and FC count convolution and fully connected layers. Norm counts batch normalization and layer normalization. Blocks counts residual, MBConv, transformer, and repeated detector blocks. Modules counts every nn.Module instance, including activations, pooling, dropout, and containers; for YOLO this is the number Ultralytics prints as layers.
+
+Two naming details apply. ResNet18 and ResNet50 are named for their main-path depth, but the 1 by 1 projection convolutions in the shortcut paths add three convolution layers, so the full convolution plus fully connected count is 21 and 54. The transformer models have one convolution, the patch embedding, and place their depth in 12 transformer blocks, each with one self-attention module and a two-layer MLP.
+
+**Table 9.** Layer inventory for the classifiers. Parameter totals match Table 2.
+
+| Model | Params (M) | Conv | FC | Norm | Attn | Blocks | Conv+FC | Modules |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Scratch CNN | 0.40 | 4 | 1 | 4 | 0 | 0 | 5 | 22 |
+| ResNet18 | 11.20 | 20 | 1 | 20 | 0 | 8 | 21 | 68 |
+| ResNet50 | 23.59 | 53 | 1 | 53 | 0 | 16 | 54 | 151 |
+| EfficientNet-B0 | 4.06 | 81 | 1 | 49 | 0 | 16 | 82 | 337 |
+| ViT-B/16 | 85.83 | 1 | 37 | 25 | 12 | 12 | 38 | 152 |
+| DINOv2-S/14 | 22.07 | 1 | 49 | 25 | 12 | 12 | 50 | 278 |
+| DINOv2-S/14-reg | 22.07 | 1 | 49 | 25 | 12 | 12 | 50 | 278 |
+| DINOv2-B/14 | 86.61 | 1 | 49 | 25 | 12 | 12 | 50 | 278 |
+
+**Table 10.** Layer inventory for the detectors. Parameter totals match Tables 3 and 4.
+
+| Model | Params (M) | Conv | FC | Norm | Attn | Blocks | Conv+FC | Modules |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| YOLOv8n | 3.14 | 64 | 0 | 57 | 0 | 20 | 64 | 226 |
+| YOLOv8s | 11.14 | 64 | 0 | 57 | 0 | 20 | 64 | 225 |
+| YOLOv8m | 25.86 | 84 | 0 | 77 | 0 | 30 | 84 | 295 |
+
+The water-quality network is a multilayer perceptron with inputs for temperature, pH, dissolved oxygen, turbidity, and ammonia, two hidden layers of 64 and 32 units, and one output. It therefore has three linear layers and 2,497 parameters. The random forest is an ensemble of 300 trees and is not a layered network.
+
+![Layer structure](figures/fig_model_blocks.png)
+**Figure 11.** Layer stacks for the four architecture families. Output sizes are for a 224 px classifier input and a 512 px detector input.

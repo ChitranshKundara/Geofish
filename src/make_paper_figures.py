@@ -60,51 +60,175 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
-def architecture() -> None:
-    fig, ax = plt.subplots(figsize=(7.4, 2.9))
-    ax.set_xlim(0, 12)
-    ax.set_ylim(0, 4.6)
+def _box(ax, x, y, w, h, title, lines=(), fill="#eef3f8", edge="#41618a",
+         title_size=8.6, line_size=7.1):
+    patch = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.0",
+                           linewidth=1.1, edgecolor=edge, facecolor=fill)
+    ax.add_patch(patch)
+    ax.text(x + w / 2, y + h - 2.2, title, ha="center", va="top",
+            fontsize=title_size, weight="bold", color="#1f2f45")
+    for i, line in enumerate(lines):
+        ax.text(x + w / 2, y + h - 4.8 - i * 2.15, line, ha="center", va="top",
+                fontsize=line_size, color="#40536b")
+
+
+def _arrow(ax, x1, y1, x2, y2, dashed=False, color="#41618a"):
+    ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
+                                 mutation_scale=12, linewidth=1.0,
+                                 linestyle="--" if dashed else "-", color=color))
+
+
+def system_architecture() -> None:
+    """Overall data, training, inference and output architecture."""
+    fig, ax = plt.subplots(figsize=(9.0, 5.3))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 58)
     ax.axis("off")
 
-    def box(x, y, w, h, title, sub="", color="#eef3f8", edge="#41618a"):
-        patch = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04,rounding_size=0.12",
-                               linewidth=1.2, edgecolor=edge, facecolor=color)
-        ax.add_patch(patch)
-        ax.text(x + w / 2, y + h / 2 + (0.16 if sub else 0), title, ha="center",
-                va="center", fontsize=7.4, weight="bold", color="#1f2f45")
-        if sub:
-            ax.text(x + w / 2, y + h / 2 - 0.22, sub, ha="center", va="center",
-                    fontsize=5.4, color="#40536b")
+    lanes = [(0.5, 24.0, "DATA"), (25.5, 49.0, "PREPARE AND TRAIN"),
+             (50.5, 74.0, "MODELS"), (75.5, 99.5, "OUTPUTS")]
+    for x0, x1, label in lanes:
+        ax.text((x0 + x1) / 2, 54.4, label, ha="center", va="center",
+                fontsize=9.2, weight="bold", color="#1f2f45")
+        ax.plot([x1, x1], [1.0, 53.0], color="#c3ccd8", linewidth=0.8, linestyle=":")
 
-    def arrow(x1, y1, x2, y2):
-        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
-                                     mutation_scale=14, linewidth=1.1,
-                                     color="#41618a"))
+    _box(ax, 1.0, 38.5, 22.0, 13.0, "Classification corpora",
+         ("Fish4Knowledge: 23 classes", "Indian Seafood: 7 classes",
+          "Fish-gres: 7 classes", "StockFish: 4 classes"),
+         fill="#eef3f8", edge="#41618a")
+    _box(ax, 1.0, 22.5, 22.0, 13.0, "Detection corpora",
+         ("BrackishMOT video", "Aquarium photographs", "One class: fish"),
+         fill="#e8f0e6", edge="#4f7a48")
+    _box(ax, 1.0, 6.0, 22.0, 13.0, "Field input",
+         ("Camera image or video frame", "Fixed or boat-mounted", "River or pond site"),
+         fill="#f3ecdf", edge="#8a6a3c")
 
-    box(0.15, 1.65, 1.35, 1.15, "Input", "image or video")
-    box(1.85, 1.65, 1.55, 1.15, "Preprocess", "denoise, resize,\nnormalize")
-    box(3.75, 1.65, 1.75, 1.15, "YOLOv8 detector", "single class: fish", "#e8f0e6", "#4f7a48")
-    box(5.85, 1.65, 1.55, 1.15, "Crop", "one per box")
-    box(7.75, 1.65, 1.95, 1.15, "Species classifier", "41 classes", "#f3ecdf", "#8a6a3c")
-    box(10.05, 1.65, 1.8, 1.15, "Species", "label + confidence", "#f7e9e9", "#8a4141")
+    _box(ax, 26.0, 38.5, 22.0, 13.0, "41-class build",
+         ("6,838 images", "4,558 / 1,127 / 1,153",
+          "Content-hash dedup", "Gray background, 224 px"),
+         fill="#eef3f8", edge="#41618a")
+    _box(ax, 26.0, 22.5, 22.0, 13.0, "Detection build",
+         ("1,000 test images", "4,392 boxes",
+          "Boxes clipped, empties kept", "Resize 512 px"),
+         fill="#e8f0e6", edge="#4f7a48")
+    _box(ax, 26.0, 6.0, 22.0, 13.0, "Frame preparation",
+         ("Resize to 512 px", "ImageNet normalization",
+          "One forward pass per frame"),
+         fill="#f3ecdf", edge="#8a6a3c")
 
-    box(3.75, 0.15, 1.75, 1.0, "BoT-SORT tracker", "track identity", "#e8f0e6", "#4f7a48")
-    box(5.85, 0.15, 1.55, 1.0, "Count", "distinct tracks", "#f7e9e9", "#8a4141")
+    _box(ax, 51.0, 38.5, 22.0, 13.0, "Classifier ladder",
+         ("Scratch, ResNet18, ResNet50", "EfficientNet-B0, ViT-B/16",
+          "DINOv2-S/14, S/14-reg, B/14", "Linear head: 41 classes"),
+         fill="#eef3f8", edge="#41618a")
+    _box(ax, 51.0, 22.5, 22.0, 13.0, "Detector ladder",
+         ("YOLOv8n, YOLOv8s, YOLOv8m", "COCO-pretrained weights",
+          "Three output scales", "Confidence threshold 0.25"),
+         fill="#e8f0e6", edge="#4f7a48")
+    _box(ax, 51.0, 6.0, 22.0, 13.0, "Deployed inference stack",
+         ("YOLOv8s detector", "Crop each box to 224 px",
+          "ResNet50 classifier", "Softmax gate at 0.6"),
+         fill="#f3ecdf", edge="#8a6a3c")
 
-    box(7.75, 0.15, 1.95, 1.0, "Density", "areal, volumetric", "#f7e9e9", "#8a4141")
-    box(10.05, 0.15, 1.8, 1.0, "GIS map", "site distribution", "#f7e9e9", "#8a4141")
+    _box(ax, 76.0, 38.5, 22.0, 13.0, "Species output",
+         ("Label + confidence", "Unknown below 0.6", "41 supported labels"),
+         fill="#f7e9e9", edge="#8a4141")
+    _box(ax, 76.0, 22.5, 22.0, 13.0, "Count and density",
+         ("BoT-SORT identities", "8 by 8 center grid",
+          "Gaussian KDE", "Areal and volumetric"),
+         fill="#f7e9e9", edge="#8a4141")
+    _box(ax, 76.0, 6.0, 22.0, 13.0, "Site report",
+         ("Species, count, density", "Folium map, six sites",
+          "Water-quality RF, MLP"),
+         fill="#f7e9e9", edge="#8a4141")
 
-    for x1, x2 in [(1.50, 1.85), (3.40, 3.75), (5.50, 5.85), (7.40, 7.75), (9.70, 10.05)]:
-        arrow(x1, 2.22, x2, 2.22)
-    arrow(4.62, 1.65, 4.62, 1.15)
-    arrow(5.50, 0.65, 5.85, 0.65)
-    arrow(7.40, 0.65, 7.75, 0.65)
-    arrow(9.70, 0.65, 10.05, 0.65)
+    _arrow(ax, 23.2, 45.0, 25.8, 45.0)
+    _arrow(ax, 23.2, 29.0, 25.8, 29.0)
+    _arrow(ax, 23.2, 12.5, 25.8, 12.5)
+    _arrow(ax, 48.2, 45.0, 50.8, 45.0)
+    _arrow(ax, 48.2, 29.0, 50.8, 29.0)
+    _arrow(ax, 73.2, 45.0, 75.8, 45.0)
+    _arrow(ax, 73.2, 29.0, 75.8, 29.0)
+    _arrow(ax, 62.0, 22.2, 62.0, 19.2, dashed=True)
+    _arrow(ax, 62.0, 38.2, 62.0, 35.8, dashed=True)
+    _arrow(ax, 73.2, 12.5, 75.8, 12.5)
+    _arrow(ax, 87.0, 22.2, 87.0, 19.2)
+    _arrow(ax, 87.0, 38.2, 87.0, 35.8)
 
-    ax.text(6.0, 4.25, "GeoFish-AI pipeline", ha="center", fontsize=9.5, weight="bold",
-            color="#1f2f45")
+    ax.text(50.0, 2.6, "Dashed arrows transfer trained weights; solid arrows transfer data.",
+            ha="center", va="center", fontsize=7.4, style="italic", color="#5a6b80")
+    ax.text(50.0, 56.6, "GeoFish-AI system architecture", ha="center", va="center",
+            fontsize=12.0, weight="bold", color="#1f2f45")
     fig.tight_layout()
-    fig.savefig(OUT / "fig_pipeline.png", dpi=220, bbox_inches="tight")
+    fig.savefig(OUT / "fig_system_architecture.png", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
+def model_blocks() -> None:
+    """Layer stacks for the four architecture families, one row per family."""
+    rows = [
+        ("ResNet50", [
+            ("Stem", 12, "7x7/2\n112 px"),
+            ("layer1", 15, "3 blocks\n56x56, 256"),
+            ("layer2", 15, "4 blocks\n28x28, 512"),
+            ("layer3", 15, "6 blocks\n14x14, 1024"),
+            ("layer4", 15, "3 blocks\n7x7, 2048"),
+            ("Head", 12, "GAP + FC\n41"),
+        ], 2.5,
+         "Nominal depth 50 (54 with shortcut convs). "
+         "53 conv + 1 FC, 53 BN, 16 blocks, 23.59 M params."),
+        ("EfficientNet-B0", [
+            ("Stem", 8, "3x3/2\n112 px"),
+            ("MBConv", 11, "16\nx1"),
+            ("MBConv", 11, "24\nx2"),
+            ("MBConv", 11, "40\nx2"),
+            ("MBConv", 11, "80\nx3"),
+            ("MBConv", 11, "112\nx3"),
+            ("MBConv", 11, "192\nx4"),
+            ("Head", 8, "320\nFC 41"),
+        ], 1.1,
+         "7 stages, 16 MBConv blocks. "
+         "81 conv, 49 BN, 1 FC, 337 modules, 4.06 M params."),
+        ("ViT-B/16 and DINOv2", [
+            ("Patch embed", 18, "16 or 14 px\n196 or 256 tokens"),
+            ("Transformer", 20, "12 blocks\nMSA + MLP"),
+            ("CLS + norm", 16, "768 or 384\ndim"),
+            ("Linear head", 15, "41\nclasses"),
+        ], 3.0,
+         "ViT-B/16: 768 dim, 12 heads, 85.83 M.  "
+         "DINOv2-S/14: 384 dim, 6 heads, 22.07 M.  "
+         "DINOv2-B/14: 768 dim, 12 heads, 86.61 M."),
+        ("YOLOv8s", [
+            ("Backbone", 22, "4 C2f stages\n+ SPPF"),
+            ("Neck", 20, "PAN-FPN\nupsample + concat"),
+            ("Head", 20, "3 scales\n64 / 32 / 16"),
+            ("Output", 18, "boxes +\nconfidence"),
+        ], 3.0,
+         "225 modules, 64 conv, 57 BN, 20 blocks. "
+         "11.14 M params, 18.20 GFLOPs at 512 px."),
+    ]
+
+    fig, axes = plt.subplots(4, 1, figsize=(9.0, 8.6))
+    for ax, (title, boxes, gap, note) in zip(axes, rows):
+        ax.set_xlim(0, 100)
+        ax.set_ylim(0, 24)
+        ax.axis("off")
+        ax.text(1.0, 21.5, title, ha="left", va="center", fontsize=10.0,
+                weight="bold", color="#1f2f45")
+        total = sum(w for _, w, _ in boxes) + gap * (len(boxes) - 1)
+        x = (100 - total) / 2
+        for i, (label, w, sub) in enumerate(boxes):
+            _box(ax, x, 5.8, w, 10.5, label, (sub,),
+                 title_size=8.2, line_size=7.2)
+            if i < len(boxes) - 1:
+                _arrow(ax, x + w, 11.0, x + w + gap, 11.0)
+            x += w + gap
+        ax.text(50, 2.4, note, ha="center", va="center", fontsize=7.6,
+                color="#40536b")
+
+    fig.suptitle("Layer structure of the four model families", fontsize=12.5,
+                 weight="bold", color="#1f2f45", y=0.995)
+    fig.tight_layout(rect=(0, 0, 1, 0.975))
+    fig.savefig(OUT / "fig_model_blocks.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -354,7 +478,8 @@ def main() -> None:
     device = resolve_device(args.device)
 
     tasks = {
-        "pipeline": architecture,
+        "system": system_architecture,
+        "blocks": model_blocks,
         "distribution": class_distribution,
         "ladder": classifier_ladder,
         "robustness": robustness,

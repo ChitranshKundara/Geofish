@@ -15,7 +15,9 @@ The final report is available as a Word document at
 [docs/GeoFish_AI_Report.docx](docs/GeoFish_AI_Report.docx) and as
 [docs/GeoFish_AI_Report.pdf](docs/GeoFish_AI_Report.pdf). The source text is
 [docs/PAPER.md](docs/PAPER.md), and the figures are regenerated with
-`python src/make_paper_figures.py --device 0`.
+`python src/make_paper_figures.py --device 0`. A standalone architecture note
+with the overall diagram and the layer counts for every network is at
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Species classification, 41 classes, held-out test split (1,153 images):
 
@@ -52,6 +54,7 @@ src/                 pipeline scripts (data build, training, evaluation, demo)
 src/dashboard/       Streamlit console
 docs/                paper source, tables, figures
 outputs/             metric JSON files and figures produced by the scripts
+docs/ARCHITECTURE.md system diagram and layer inventory
 models/              trained weights (not committed, see below)
 data/                datasets (not committed, see below)
 ```
@@ -94,6 +97,7 @@ python src/count_fish.py --device 0
 python src/evaluate_robustness.py --device 0
 python src/bench_complexity.py --device 0
 python src/summarise_complexity.py
+python src/model_layers.py
 ```
 
 Demo:

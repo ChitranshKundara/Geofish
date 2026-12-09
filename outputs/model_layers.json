@@ -1,0 +1,1227 @@
+{
+  "classifier_input_px": 224,
+  "detector_input_px": 512,
+  "num_classes": 41,
+  "classifiers": [
+    {
+      "params_m": 0.4,
+      "total_modules": 22,
+      "conv": 4,
+      "linear": 1,
+      "norm": 4,
+      "attention": 0,
+      "blocks": 0,
+      "activation": 4,
+      "pool": 4,
+      "dropout": 1,
+      "leaf_modules": 19,
+      "weight_layers": 5,
+      "weighted_layers": 9,
+      "name": "Scratch CNN",
+      "input": [
+        3,
+        224,
+        224
+      ],
+      "note": "four conv stages, global pool, linear head",
+      "stages": [
+        {
+          "stage": "features",
+          "output": [
+            256,
+            1,
+            1
+          ]
+        },
+        {
+          "stage": "head",
+          "output": [
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "params_m": 11.2,
+      "total_modules": 68,
+      "conv": 20,
+      "linear": 1,
+      "norm": 20,
+      "attention": 0,
+      "blocks": 8,
+      "activation": 9,
+      "pool": 2,
+      "dropout": 0,
+      "leaf_modules": 52,
+      "weight_layers": 21,
+      "weighted_layers": 41,
+      "name": "ResNet18",
+      "input": [
+        3,
+        224,
+        224
+      ],
+      "note": "ImageNet-style residual network, 41-class head",
+      "stages": [
+        {
+          "stage": "conv1",
+          "output": [
+            64,
+            112,
+            112
+          ]
+        },
+        {
+          "stage": "bn1",
+          "output": [
+            64,
+            112,
+            112
+          ]
+        },
+        {
+          "stage": "relu",
+          "output": [
+            64,
+            112,
+            112
+          ]
+        },
+        {
+          "stage": "maxpool",
+          "output": [
+            64,
+            56,
+            56
+          ]
+        },
+        {
+          "stage": "layer1",
+          "output": [
+            64,
+            56,
+            56
+          ]
+        },
+        {
+          "stage": "layer2",
+          "output": [
+            128,
+            28,
+            28
+          ]
+        },
+        {
+          "stage": "layer3",
+          "output": [
+            256,
+            14,
+            14
+          ]
+        },
+        {
+          "stage": "layer4",
+          "output": [
+            512,
+            7,
+            7
+          ]
+        },
+        {
+          "stage": "avgpool",
+          "output": [
+            512,
+            1,
+            1
+          ]
+        },
+        {
+          "stage": "fc",
+          "output": [
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "params_m": 23.59,
+      "total_modules": 151,
+      "conv": 53,
+      "linear": 1,
+      "norm": 53,
+      "attention": 0,
+      "blocks": 16,
+      "activation": 17,
+      "pool": 2,
+      "dropout": 0,
+      "leaf_modules": 126,
+      "weight_layers": 54,
+      "weighted_layers": 107,
+      "name": "ResNet50",
+      "input": [
+        3,
+        224,
+        224
+      ],
+      "note": "bottleneck residual network, 41-class head",
+      "stages": [
+        {
+          "stage": "conv1",
+          "output": [
+            64,
+            112,
+            112
+          ]
+        },
+        {
+          "stage": "bn1",
+          "output": [
+            64,
+            112,
+            112
+          ]
+        },
+        {
+          "stage": "relu",
+          "output": [
+            64,
+            112,
+            112
+          ]
+        },
+        {
+          "stage": "maxpool",
+          "output": [
+            64,
+            56,
+            56
+          ]
+        },
+        {
+          "stage": "layer1",
+          "output": [
+            256,
+            56,
+            56
+          ]
+        },
+        {
+          "stage": "layer2",
+          "output": [
+            512,
+            28,
+            28
+          ]
+        },
+        {
+          "stage": "layer3",
+          "output": [
+            1024,
+            14,
+            14
+          ]
+        },
+        {
+          "stage": "layer4",
+          "output": [
+            2048,
+            7,
+            7
+          ]
+        },
+        {
+          "stage": "avgpool",
+          "output": [
+            2048,
+            1,
+            1
+          ]
+        },
+        {
+          "stage": "fc",
+          "output": [
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "params_m": 4.06,
+      "total_modules": 337,
+      "conv": 81,
+      "linear": 1,
+      "norm": 49,
+      "attention": 0,
+      "blocks": 16,
+      "activation": 49,
+      "pool": 17,
+      "dropout": 1,
+      "leaf_modules": 230,
+      "weight_layers": 82,
+      "weighted_layers": 131,
+      "name": "EfficientNet-B0",
+      "input": [
+        3,
+        224,
+        224
+      ],
+      "note": "compound-scaled MBConv network",
+      "stages": [
+        {
+          "stage": "features",
+          "output": [
+            1280,
+            7,
+            7
+          ]
+        },
+        {
+          "stage": "avgpool",
+          "output": [
+            1280,
+            1,
+            1
+          ]
+        },
+        {
+          "stage": "classifier",
+          "output": [
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "params_m": 85.83,
+      "total_modules": 152,
+      "conv": 1,
+      "linear": 37,
+      "norm": 25,
+      "attention": 12,
+      "blocks": 12,
+      "activation": 12,
+      "pool": 0,
+      "dropout": 37,
+      "leaf_modules": 112,
+      "weight_layers": 38,
+      "weighted_layers": 75,
+      "name": "ViT-B/16",
+      "input": [
+        3,
+        224,
+        224
+      ],
+      "note": "supervised ImageNet transformer, 16 px patches",
+      "stages": [
+        {
+          "stage": "conv_proj",
+          "output": [
+            768,
+            14,
+            14
+          ]
+        },
+        {
+          "stage": "encoder",
+          "output": [
+            197,
+            768
+          ]
+        },
+        {
+          "stage": "heads",
+          "output": [
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "params_m": 22.07,
+      "total_modules": 278,
+      "conv": 1,
+      "linear": 49,
+      "norm": 25,
+      "attention": 12,
+      "blocks": 12,
+      "activation": 12,
+      "pool": 0,
+      "dropout": 50,
+      "leaf_modules": 238,
+      "weight_layers": 50,
+      "weighted_layers": 87,
+      "name": "DINOv2-S/14",
+      "input": [
+        3,
+        224,
+        224
+      ],
+      "note": "ViT-S/14 self-supervised backbone, linear head",
+      "stages": [
+        {
+          "stage": "patch_embed",
+          "output": [
+            16,
+            16,
+            384
+          ]
+        },
+        {
+          "stage": "pos_drop",
+          "output": [
+            257,
+            384
+          ]
+        },
+        {
+          "stage": "patch_drop",
+          "output": [
+            257,
+            384
+          ]
+        },
+        {
+          "stage": "norm_pre",
+          "output": [
+            257,
+            384
+          ]
+        },
+        {
+          "stage": "blocks",
+          "output": [
+            257,
+            384
+          ]
+        },
+        {
+          "stage": "norm",
+          "output": [
+            257,
+            384
+          ]
+        },
+        {
+          "stage": "fc_norm",
+          "output": [
+            384
+          ]
+        },
+        {
+          "stage": "head_drop",
+          "output": [
+            384
+          ]
+        },
+        {
+          "stage": "head",
+          "output": [
+            384
+          ]
+        }
+      ],
+      "embed_dim": 384,
+      "depth": 12,
+      "heads": 6
+    },
+    {
+      "params_m": 22.07,
+      "total_modules": 278,
+      "conv": 1,
+      "linear": 49,
+      "norm": 25,
+      "attention": 12,
+      "blocks": 12,
+      "activation": 12,
+      "pool": 0,
+      "dropout": 50,
+      "leaf_modules": 238,
+      "weight_layers": 50,
+      "weighted_layers": 87,
+      "name": "DINOv2-S/14-reg",
+      "input": [
+        3,
+        224,
+        224
+      ],
+      "note": "ViT-S/14 with four register tokens",
+      "stages": [
+        {
+          "stage": "patch_embed",
+          "output": [
+            16,
+            16,
+            384
+          ]
+        },
+        {
+          "stage": "pos_drop",
+          "output": [
+            261,
+            384
+          ]
+        },
+        {
+          "stage": "patch_drop",
+          "output": [
+            261,
+            384
+          ]
+        },
+        {
+          "stage": "norm_pre",
+          "output": [
+            261,
+            384
+          ]
+        },
+        {
+          "stage": "blocks",
+          "output": [
+            261,
+            384
+          ]
+        },
+        {
+          "stage": "norm",
+          "output": [
+            261,
+            384
+          ]
+        },
+        {
+          "stage": "fc_norm",
+          "output": [
+            384
+          ]
+        },
+        {
+          "stage": "head_drop",
+          "output": [
+            384
+          ]
+        },
+        {
+          "stage": "head",
+          "output": [
+            384
+          ]
+        }
+      ],
+      "embed_dim": 384,
+      "depth": 12,
+      "heads": 6
+    },
+    {
+      "params_m": 86.61,
+      "total_modules": 278,
+      "conv": 1,
+      "linear": 49,
+      "norm": 25,
+      "attention": 12,
+      "blocks": 12,
+      "activation": 12,
+      "pool": 0,
+      "dropout": 50,
+      "leaf_modules": 238,
+      "weight_layers": 50,
+      "weighted_layers": 87,
+      "name": "DINOv2-B/14",
+      "input": [
+        3,
+        224,
+        224
+      ],
+      "note": "ViT-B/14 self-supervised backbone, linear head",
+      "stages": [
+        {
+          "stage": "patch_embed",
+          "output": [
+            16,
+            16,
+            768
+          ]
+        },
+        {
+          "stage": "pos_drop",
+          "output": [
+            257,
+            768
+          ]
+        },
+        {
+          "stage": "patch_drop",
+          "output": [
+            257,
+            768
+          ]
+        },
+        {
+          "stage": "norm_pre",
+          "output": [
+            257,
+            768
+          ]
+        },
+        {
+          "stage": "blocks",
+          "output": [
+            257,
+            768
+          ]
+        },
+        {
+          "stage": "norm",
+          "output": [
+            257,
+            768
+          ]
+        },
+        {
+          "stage": "fc_norm",
+          "output": [
+            768
+          ]
+        },
+        {
+          "stage": "head_drop",
+          "output": [
+            768
+          ]
+        },
+        {
+          "stage": "head",
+          "output": [
+            768
+          ]
+        }
+      ],
+      "embed_dim": 768,
+      "depth": 12,
+      "heads": 12
+    }
+  ],
+  "detectors": [
+    {
+      "params_m": 3.14,
+      "total_modules": 226,
+      "conv": 64,
+      "linear": 0,
+      "norm": 57,
+      "attention": 0,
+      "blocks": 20,
+      "activation": 2,
+      "pool": 1,
+      "dropout": 0,
+      "leaf_modules": 130,
+      "weight_layers": 64,
+      "weighted_layers": 121,
+      "name": "YOLOv8n",
+      "input": [
+        3,
+        512,
+        512
+      ],
+      "note": "single-class fish detector, three output scales",
+      "stages": [
+        {
+          "stage": "0",
+          "output": [
+            16,
+            256,
+            256
+          ]
+        },
+        {
+          "stage": "1",
+          "output": [
+            32,
+            128,
+            128
+          ]
+        },
+        {
+          "stage": "2",
+          "output": [
+            32,
+            128,
+            128
+          ]
+        },
+        {
+          "stage": "3",
+          "output": [
+            64,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "4",
+          "output": [
+            64,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "5",
+          "output": [
+            128,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "6",
+          "output": [
+            128,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "7",
+          "output": [
+            256,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "8",
+          "output": [
+            256,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "9",
+          "output": [
+            256,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "10",
+          "output": [
+            256,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "11",
+          "output": [
+            384,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "12",
+          "output": [
+            128,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "13",
+          "output": [
+            128,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "14",
+          "output": [
+            192,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "15",
+          "output": [
+            64,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "16",
+          "output": [
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "17",
+          "output": [
+            192,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "18",
+          "output": [
+            128,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "19",
+          "output": [
+            128,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "20",
+          "output": [
+            384,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "21",
+          "output": [
+            256,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "22",
+          "output": [
+            5,
+            5376
+          ]
+        }
+      ]
+    },
+    {
+      "params_m": 11.14,
+      "total_modules": 225,
+      "conv": 64,
+      "linear": 0,
+      "norm": 57,
+      "attention": 0,
+      "blocks": 20,
+      "activation": 1,
+      "pool": 1,
+      "dropout": 0,
+      "leaf_modules": 129,
+      "weight_layers": 64,
+      "weighted_layers": 121,
+      "name": "YOLOv8s",
+      "input": [
+        3,
+        512,
+        512
+      ],
+      "note": "single-class fish detector, three output scales",
+      "stages": [
+        {
+          "stage": "0",
+          "output": [
+            32,
+            256,
+            256
+          ]
+        },
+        {
+          "stage": "1",
+          "output": [
+            64,
+            128,
+            128
+          ]
+        },
+        {
+          "stage": "2",
+          "output": [
+            64,
+            128,
+            128
+          ]
+        },
+        {
+          "stage": "3",
+          "output": [
+            128,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "4",
+          "output": [
+            128,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "5",
+          "output": [
+            256,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "6",
+          "output": [
+            256,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "7",
+          "output": [
+            512,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "8",
+          "output": [
+            512,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "9",
+          "output": [
+            512,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "10",
+          "output": [
+            512,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "11",
+          "output": [
+            768,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "12",
+          "output": [
+            256,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "13",
+          "output": [
+            256,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "14",
+          "output": [
+            384,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "15",
+          "output": [
+            128,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "16",
+          "output": [
+            128,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "17",
+          "output": [
+            384,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "18",
+          "output": [
+            256,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "19",
+          "output": [
+            256,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "20",
+          "output": [
+            768,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "21",
+          "output": [
+            512,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "22",
+          "output": [
+            5,
+            5376
+          ]
+        }
+      ]
+    },
+    {
+      "params_m": 25.86,
+      "total_modules": 295,
+      "conv": 84,
+      "linear": 0,
+      "norm": 77,
+      "attention": 0,
+      "blocks": 30,
+      "activation": 1,
+      "pool": 1,
+      "dropout": 0,
+      "leaf_modules": 169,
+      "weight_layers": 84,
+      "weighted_layers": 161,
+      "name": "YOLOv8m",
+      "input": [
+        3,
+        512,
+        512
+      ],
+      "note": "single-class fish detector, three output scales",
+      "stages": [
+        {
+          "stage": "0",
+          "output": [
+            48,
+            256,
+            256
+          ]
+        },
+        {
+          "stage": "1",
+          "output": [
+            96,
+            128,
+            128
+          ]
+        },
+        {
+          "stage": "2",
+          "output": [
+            96,
+            128,
+            128
+          ]
+        },
+        {
+          "stage": "3",
+          "output": [
+            192,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "4",
+          "output": [
+            192,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "5",
+          "output": [
+            384,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "6",
+          "output": [
+            384,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "7",
+          "output": [
+            576,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "8",
+          "output": [
+            576,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "9",
+          "output": [
+            576,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "10",
+          "output": [
+            576,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "11",
+          "output": [
+            960,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "12",
+          "output": [
+            384,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "13",
+          "output": [
+            384,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "14",
+          "output": [
+            576,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "15",
+          "output": [
+            192,
+            64,
+            64
+          ]
+        },
+        {
+          "stage": "16",
+          "output": [
+            192,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "17",
+          "output": [
+            576,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "18",
+          "output": [
+            384,
+            32,
+            32
+          ]
+        },
+        {
+          "stage": "19",
+          "output": [
+            384,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "20",
+          "output": [
+            960,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "21",
+          "output": [
+            576,
+            16,
+            16
+          ]
+        },
+        {
+          "stage": "22",
+          "output": [
+            5,
+            5376
+          ]
+        }
+      ]
+    }
+  ]
+}

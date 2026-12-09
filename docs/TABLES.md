@@ -19,6 +19,7 @@ python src/summarise_complexity.py
 python src/evaluate_robustness.py ...  # Table 5
 python src/count_fish.py ...           # Table 6
 python src/train_water_quality.py      # Table 7
+python src/model_layers.py             # Tables 9 and 10
 ```
 
 ---
@@ -265,6 +266,47 @@ with that caveat.
 
 Sources: `outputs/classifier_metrics/metrics_*.json` and the complexity
 results in Table 4.
+
+---
+
+## Table 9 - Classifier layer inventory
+
+Structural counts from `src/model_layers.py`. Parameter totals are the same
+values as Table 2. Conv and FC count convolution and fully connected layers;
+Norm counts batch and layer normalization; Blocks counts residual, MBConv, and
+transformer blocks; Modules counts every `nn.Module` instance.
+
+| Model | Params (M) | Conv | FC | Norm | Attn | Blocks | Conv+FC | Modules |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Scratch CNN | 0.40 | 4 | 1 | 4 | 0 | 0 | 5 | 22 |
+| ResNet18 | 11.20 | 20 | 1 | 20 | 0 | 8 | 21 | 68 |
+| ResNet50 | 23.59 | 53 | 1 | 53 | 0 | 16 | 54 | 151 |
+| EfficientNet-B0 | 4.06 | 81 | 1 | 49 | 0 | 16 | 82 | 337 |
+| ViT-B/16 | 85.83 | 1 | 37 | 25 | 12 | 12 | 38 | 152 |
+| DINOv2-S/14 | 22.07 | 1 | 49 | 25 | 12 | 12 | 50 | 278 |
+| DINOv2-S/14-reg | 22.07 | 1 | 49 | 25 | 12 | 12 | 50 | 278 |
+| DINOv2-B/14 | 86.61 | 1 | 49 | 25 | 12 | 12 | 50 | 278 |
+
+ResNet18 and ResNet50 are named for main-path depth. Their shortcut projection
+convolutions add three convolution layers, so the full conv plus FC count is 21
+and 54.
+
+Source: `outputs/model_layers.json`.
+
+---
+
+## Table 10 - Detector layer inventory
+
+Structural counts from the shipped checkpoints, or from the bundled Ultralytics
+yaml when a checkpoint is absent. Parameter totals match Tables 3 and 4.
+
+| Model | Params (M) | Conv | FC | Norm | Attn | Blocks | Conv+FC | Modules |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| YOLOv8n | 3.14 | 64 | 0 | 57 | 0 | 20 | 64 | 226 |
+| YOLOv8s | 11.14 | 64 | 0 | 57 | 0 | 20 | 64 | 225 |
+| YOLOv8m | 25.86 | 84 | 0 | 77 | 0 | 30 | 84 | 295 |
+
+Source: `outputs/model_layers.json`.
 
 ---
 
